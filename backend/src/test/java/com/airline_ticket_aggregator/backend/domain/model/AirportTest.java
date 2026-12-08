@@ -6,8 +6,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-
-
 class AirportTest {
 
 	@ParameterizedTest
@@ -33,27 +31,19 @@ class AirportTest {
 	    );
 	}
 
-
-
-	@ParameterizedTest
+	@ParameterizedTest(name = "Null field [{0}, {1}, {2}, {3}, {4}] should throw NullPointerException")
 	@CsvSource(value = {
-	    "null, São Paulo Guarulhos, São Paulo, BR, null",
-	    "GIG, Rio de Janeiro Galeão, Rio de Janeiro, null, America/Sao_Paulo",
-	    "null, Brasília International, null, BR, America/Sao_Paulo",
-	    "LIS, Lisbon Humberto Delgado , Lisbon, null, Europe/Lisbon"
+	    "null, São Paulo Guarulhos, São Paulo, BR, America/Sao_Paulo",
+	    "GRU, null, São Paulo, BR, America/Sao_Paulo",
+	    "GRU, São Paulo Guarulhos, null, BR, America/Sao_Paulo",
+	    "GRU, São Paulo Guarulhos, São Paulo, null, America/Sao_Paulo",
+	    "GRU, São Paulo Guarulhos, São Paulo, BR, null"
 	}, nullValues = "null")
+	@DisplayName("Should throw NullPointerException when any field is null")
+	void shouldThrowNullPointerExceptionWhenAnyFieldIsNull(String iata, String name, String city, String country, String timezone) {
 
-	
-	@DisplayName("Should throw exception when any field is invalid")
-	void shouldThrowExceptionWhenAnyFieldIsInvalid(String iata, String name, String city, String country, String timezone) {
-
-		assertThrows(NullPointerException.class, () -> 
+		assertThrows(NullPointerException.class, () ->
         	new Airport(iata, name, city, country, timezone)
     	);
 	}
-
-
-
-	
-
 }
