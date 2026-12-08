@@ -39,13 +39,13 @@ public record Money(BigDecimal amount, String currency) implements Comparable<Mo
 	}
 
 	@Override
-	public int compareTo(Money other){
-		Objects.requireNonNull(other, "Other Money cannot be null");
-		if (!this.currency.equals(other.currency)) {
+	public int compareTo(Money expectedValue){
+		Objects.requireNonNull(expectedValue, "Other Money cannot be null");
+		if (!this.currency.equals(expectedValue.currency)) {
 			throw new IllegalArgumentException("Cannot compare different currencies");
 		}
 
-		return this.amount.compareTo(other.amount);
+		return this.amount.compareTo(expectedValue.amount);
 	}
 
 }

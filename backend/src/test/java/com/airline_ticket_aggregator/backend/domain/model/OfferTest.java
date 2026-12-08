@@ -7,43 +7,75 @@ import java.math.BigDecimal;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class OfferTest {
-	private Offer offer;
 
+    private Money defaultAdultPrice;
+    private Money defaultChildPrice;
 
-	@BeforeEach
-	void setUp(){
-		BigDecimal amountAdultPrice = new BigDecimal("100.00");
-		BigDecimal amountChildPrice = new BigDecimal("70.00");
+    @BeforeEach
+    void setUp() {
+        defaultAdultPrice = new Money(new BigDecimal("100.00"), "BRL");
+        defaultChildPrice = new Money(new BigDecimal("70.00"), "BRL");
+    }
 
-		Money adultPrice = new Money(amountAdultPrice, "BRL");
-		Money childPrice = new Money(amountChildPrice, "BRL");		
-		offer = new Offer("OF-0031", "002dhhd", "Demo Viagens", adultPrice, childPrice, true, "https://ofertaTeste.com.br");
-	}
+    @Test
+    @DisplayName("Should create a valid Offer when all fields are valid")
+    void shouldCreateValidOffer() {
+        Offer offer = assertDoesNotThrow(() -> 
+            new Offer("OF-0031", "002dhhd", "Demo Viagens", defaultAdultPrice, defaultChildPrice, true, "https://ofertaTeste.com.br")
+        );
 
-	@Test
-	@DisplayName("Should ensure that offer fields are not null")
-	void shouldEnsureThatOfferFieldsAreNotNull(){
-		assertNotNull(offer.id(), "Offer ID cannot be null");
-		assertNotNull(offer.flightId(), "FlightID cannot be null");
-		assertNotNull(offer.partner(), "Partner cannot be null");
-		assertNotNull(offer.adultPrice(), "AdultPrice cannot be null");
-		assertNotNull(offer.childPrice(), "ChildPrice cannot be null");
-		assertNotNull(offer.available(), "Available cannot be null");
-		assertNotNull(offer.url(), "URL cannot be null");
-	}
+        assertEquals("OF-0031", offer.id());
+        assertEquals("002dhhd", offer.flightId());
+        assertEquals("Demo Viagens", offer.partner());
+        assertEquals(defaultAdultPrice, offer.adultPrice());
+        assertEquals(defaultChildPrice, offer.childPrice());
+        assertTrue(offer.available());
+        assertEquals("https://ofertaTeste.com.br", offer.url());
+    }
 
-	@DisplayName("Should ensure that offer ID, flight ID, partner and URL are not blank")
-	void shouldEnsureThatOfferIDFlightIDPartnerAndURLAreNotBlank(){
-		assertFalse(offer.id().isBlank(), "Offer ID cannot be blank");
-		assertFalse(offer.flightId().isBlank(), "FlightID cannot be blank");
-		assertFalse(offer.partner().isBlank(), "Partner cannot be blank");
-		assertFalse(offer.url().isBlank(), "URL cannot be blank");
-	}
+    @ParameterizedTest
+    @CsvSource(value = {
+        
+        "null, 002dhhd, Demo Viagens, https://ofertaTeste.com.br",
+        "OF-0031, null, Demo Viagens, https://ofertaTeste.com.br",
+        "OF-0031, 002dhhd, null, https://ofertaTeste.com.br",
+        "OF-0031, 002dhhd, Demo Viagens, null",
+        "null, 002dhhd, Demo Viagens, https://ofertaTeste.com.br",
+        "OF-0031, null, Demo Viagens, https://ofertaTeste.com.br",
+        "OF-0031, 002dhhd, null, https://ofertaTeste.com.br",
+        "OF-0031, 002dhhd, Demo Viagens, null"
+    }, nullValues = "null")
+    @DisplayName("Should throw exception when text fields are null or blank")
+    void shouldThrowExceptionWhenTextFieldsAreNullOrBlank(String id, String flightId, String partner, String url) {
+        assertThrows(NullPointerException.class, () -> 
+            new Offer(id, flightId, partner, defaultAdultPrice, defaultChildPrice, true, url)
+        );
+    }
 
-	@DisplayName("Should ensure that adultPrice currency and childPrice currency are the same")
-	void shouldEnsureThatAdultPriceCurrencyAndChildPriceCurrencyAreTheSame(){
-		assertEquals(offer.adultPrice().currency(), offer.childPrice().currency(), "AdultPrice currency and childPrice currency cannot be different");
-	}		
+    @Test
+    @DisplayName("Should throw exception when adultPrice or childPrice is null")
+    void shouldThrowExceptionWhenPricesAreNull() {
+        assertThrows(NullPointerException.class, () -> 
+            new Offer("OF-0031", "002dhhd", "Demo Viagens", null, defaultChildPrice, true, "https://ofertaTeste.com.br")
+        );
+
+        assertThrows(NullPointerException.class, () -> 
+            new Offer("OF-0031", "002dhhd", "Demo Viagens", defaultAdultPrice, null, true, "https://ofertaTeste.com.br")
+        );
+    }
+
+    @Test
+    @DisplayName("Should throw exception when adultPrice and childPrice have different currencies")
+    void shouldThrowExceptionWhenCurrenciesAreDifferent() {
+        Money adultPriceUSD = new Money(new BigDecimal("100.00"), "USD");
+        Money childPriceBRL = new Money(new BigDecimal("70.00"), "BRL");
+
+        assertThrows(IllegalArgumentException.class, () -> 
+            new Offer("OF-0031", "002dhhd", "Demo Viagens", adultPriceUSD, childPriceBRL, true, "https://ofertaTeste.com.br")
+        );
+    }
 }
