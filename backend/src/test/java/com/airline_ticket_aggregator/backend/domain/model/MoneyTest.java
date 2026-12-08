@@ -3,11 +3,12 @@ package com.airline_ticket_aggregator.backend.domain.model;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 
 class MoneyTest {
@@ -21,60 +22,130 @@ class MoneyTest {
 		money = new Money(amount, "BRL");
 	}
 
-	@Test
-	@DisplayName("Should ensure that amount and currency fields are not null")
-	void shouldEnsureThatAmountAndCurrencyFieldsAreNotNull(){
-		assertNotNull(money.amount(), "Amount cannot be null");
-		assertNotNull(money.currency(), "Currency cannot be null");
+	@ParameterizedTest
+	@CsvSource(value = {
+	    "null, '  '",
+	    "null, USD",
+	    "540.00, ''",
+	    "-10.00, BRL"
+	}, nullValues = "null")
+	@DisplayName("Should throw exception when creating Money with invalid amount or currency")
+	void shouldThrowExceptionWhenCreatingInvalidMoney(BigDecimal amount, String currency) {
+	    assertThrows(IllegalArgumentException.class, () -> {
+	        new Money(amount, currency);
+	    });
 	}
 
-	@DisplayName("Should ensure that money amount is not negative")
-	void shouldEnsureThatMoneyAmountIsNotNegative(){
-		assertTrue(money.amount().compareTo(BigDecimal.ZERO) < 0, "Money amount cannot be negative");
+	@ParameterizedTest
+	@CsvSource({
+	    "270.006, 270.01", 
+	    "270.004, 270.00", 
+	    "270.005, 270.01", 
+	    "270,     270.00"  
+	})
+	@DisplayName("Should ensure that money amount has exactly two decimal places")
+	void shouldEnsureMoneyAmountHasTwoDecimalPlaces(BigDecimal inputAmount, BigDecimal expectedAmount) {
+	  
+	    Money unroundedMoney = new Money(inputAmount, "BRL");
+
+	 
+	    assertEquals(0, expectedAmount.compareTo(unroundedMoney.amount()), 
+	        "Money amount needs to have exactly two decimal places");
 	}
 
-	@DisplayName("Should ensure that money amount has exactly two decimal places when rounded")
-	void shouldEnsureMoneyAmountHasExactlyTwoDecimalPlacesWhenRounded(){
-		assertEquals(money.amount().setScale(2, RoundingMode.HALF_EVEN), money.amount(), "Money amount need to have exactly two decimal places when rounded");
-	}
-
+@ParameterizedTest
+@CsvSource({
+    "270.00, 270.00, BRL, 540.00", 
+    "100.50, 50.25,  USD, 150.75", 
+    "0.00,   270.00, EUR, 270.00", 
+    "300.00, 240.00, YEN, 540.00"  
+})
 	@DisplayName("plus() should sum two money amounts of the same currency")
-	void shouldSumTwoMoneyAmountsOfTheSameCurrency(){
-		BigDecimal amountToPlus = new BigDecimal("100.00");
+	void shouldSumTwoMoneyAmountsOfTheSameCurrency(BigDecimal amount1, BigDecimal amount2, String currency, BigDecimal expectedValue) {
+	    
+	    Money money1 = new Money(amount1, currency);
+	    Money money2 = new Money(amount2, currency);
 
-		BigDecimal amountToCheckResult = new BigDecimal("370.00");
+	    Money result = money1.plus(money2);
 
-		Money moneyTest =  new Money(amountToPlus, "BRL");
-
-		money.plus(moneyTest);
-
-		assertEquals(amountToCheckResult, money.amount());
-	}
-
-	@DisplayName("multiply() should multiply two amounts of money by a non-negative factor")
-	void shouldMultiplyTwoAmountsOfMoneyByANonNegativeFactor(){
-
-		BigDecimal amountToCheckResult = new BigDecimal("5400.00");
-
-		int moneyTest = 20;
-
-		assertTrue(moneyTest >= 0, "Factor cannot be negative");
-
-		money.multiply(moneyTest);
-
-		assertEquals(amountToCheckResult, money.amount());
+	   assertAll(
+	        () -> assertEquals(expectedValue, result.amount()),
+	        () -> assertEquals(currency, result.currency())
+	    );
+	   
 	}
 
 
-	@DisplayName("compareTo() should compare two amounts of money using the same currency and not null")
-	void shouldCompareTwoAmountsOfMoneyUsingTheSameCurrencyAndNotNull(){
+	@Test
+	@DisplayName("plus() should throw exception when sum amount of different currency")
+	void shouldThrowExceptionWhenSumAmountByDifferentCurrency() {
 
-		BigDecimal amountTest = new BigDecimal("5400.00");
+		BigDecimal amount = new BigDecimal("270.00");
+	 
+	    IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
+	        money.plus(new Money(amount, "USD"));
+	    });
 
-		Money otherMoney = new Money(amountTest, "USD");
-
-		assertNotNull(otherMoney, "Other money cannot be null");
-
-		assertEquals(otherMoney.currency(), money.currency(), "Cannot compare different currencies");
+	    assertEquals("Cannot sum different currencies", ex.getMessage());
 	}
+
+	@ParameterizedTest
+	@CsvSource({
+	    "3, 810.00",
+	    "0, 0.00",   
+	    "1, 270.00"
+	})
+	@DisplayName("multiply() should multiply money amount by a non-negative factor")
+	void shouldMultiplyMoneyByNonNegativeFactor(int factor, BigDecimal expectedValue) {
+	    
+	    Money result = money.multiply(factor);
+
+	  
+	    assertEquals(0, expectedValue.compareTo(result.amount()));
+	}
+
+	@Test
+	@DisplayName("multiply() should throw exception when factor is negative")
+	void shouldThrowExceptionWhenMultiplyingByNegativeFactor() {
+	 
+	    IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
+	        money.multiply(-3);
+	    });
+
+	    assertEquals("Multiplication factor cannot be negative", ex.getMessage());
+	}
+
+
+	@ParameterizedTest
+	@CsvSource({
+	    "540.00, 540.00, 0",
+	    "600.00, 540.00, 1",
+	    "500.00, 540.00, -1"
+	})
+	@DisplayName("compareTo() should compare two amounts with the same currency")
+	void shouldCompareAmountsWithSameCurrency(BigDecimal amount1, BigDecimal amount2, int expectedResult) {
+	    Money money1 = new Money(amount1, "USD");
+	    Money money2 = new Money(amount2, "USD");
+
+	    int result = assertDoesNotThrow(() -> money1.compareTo(money2));
+
+	    assertEquals(expectedResult, result);
+	}
+
+
+	@ParameterizedTest
+	@CsvSource({
+	    "BRL",
+	    "EUR"
+	})
+	@DisplayName("compareTo() should throw exception when comparing different currencies")
+	void shouldThrowExceptionWhenComparingDifferentCurrencies(String otherCurrency) {
+	    Money usdMoney = new Money(new BigDecimal("540.00"), "USD");
+	    Money otherMoney = new Money(new BigDecimal("540.00"), otherCurrency);
+
+	    assertThrows(IllegalArgumentException.class, () -> {
+	        usdMoney.compareTo(otherMoney);
+	    });
+	}
+
 }

@@ -2,32 +2,55 @@ package com.airline_ticket_aggregator.backend.domain.model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 
 
 class AirportTest {
-	private Airport airport;
 
-	@BeforeEach
-	void setUp(){
-		airport = new Airport("AC2", "Fake airport name", "Fake airport city", "2026-10-19T15:30:00-03:00");
+	@ParameterizedTest
+	@CsvSource({
+	    "GRU, São Paulo Guarulhos, São Paulo, BR, America/Sao_Paulo",
+	    "GIG, Rio de Janeiro Galeão, Rio de Janeiro, BR, America/Sao_Paulo",
+	    "BSB, Brasília International, Brasília, BR, America/Sao_Paulo",
+	    "LIS, Lisbon Humberto Delgado, Lisbon, PT, Europe/Lisbon"
+	})
+	@DisplayName("Should not throw exception when all fields are valid")
+	void shouldNotThrowExceptionWhenAllFieldsAreValid(String iata, String name, String city, String country, String timezone) {
+
+	    Airport airport = assertDoesNotThrow(() ->
+	        new Airport(iata, name, city, country, timezone)
+	    );
+
+	    assertAll(
+	        () -> assertEquals(iata, airport.iata()),
+	        () -> assertEquals(name, airport.name()),
+	        () -> assertEquals(city, airport.city()),
+	        () -> assertEquals(country, airport.country()),
+	        () -> assertEquals(timezone, airport.timezone())
+	    );
 	}
 
-	@Test
-	@DisplayName("Should check if name, city, timezone are not blank and if IATA has exactly 3 characters")
-	void shouldCheckIfTheFieldsAreCorrect(){
-		assertFalse(airport.name().isBlank(), "Airport name cannot be blank");
-		assertFalse(airport.city().isBlank(), "City cannot be blank");
-		assertFalse(airport.timezone().isBlank(), "Timezone cannot be blank");
-		
-		assertEquals(3, airport.iata().trim().length(), "IATA code must be exactly 3 characters");
-		
-		String iataOriginal = airport.iata().trim();
-    	
-    	assertTrue(iataOriginal.equals(iataOriginal.toUpperCase()), "IATA code must be uppercase");
+
+
+	@ParameterizedTest
+	@CsvSource(value = {
+	    "null, São Paulo Guarulhos, São Paulo, BR, null",
+	    "GIG, Rio de Janeiro Galeão, Rio de Janeiro, '  ', America/Sao_Paulo",
+	    "'    ', Brasília International, null, BR, America/Sao_Paulo",
+	    "LI, Lisbon Humberto Delgado , Lisbo, '      ', Europe/Lisbon"
+	}, nullValues = "null")
+
+	
+	@DisplayName("Should throw exception when any field is invalid")
+	void shouldThrowExceptionWhenAnyFieldIsInvalid(String iata, String name, String city, String country, String timezone) {
+
+	    assertThrows(IllegalArgumentException.class, () ->
+	        new Airport(iata, name, city, country, timezone)
+	    );
 	}
+	
 
 }

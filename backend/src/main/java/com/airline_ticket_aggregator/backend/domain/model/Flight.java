@@ -6,13 +6,13 @@ import java.util.Objects;
 public record Flight(String id, String airline, String flightNumber, String origin,String destination,
 OffsetDateTime departureTime, OffsetDateTime arrivalTime, int stops, FlightStatus status){
 	public Flight{
+		Objects.requireNonNull(id, "ID cannot be null");
 		Objects.requireNonNull(airline, "Arline cannot be null");
 		Objects.requireNonNull(flightNumber, "Flight number cannot be null");
 		Objects.requireNonNull(origin, "Origin cannot be null");
 		Objects.requireNonNull(destination, "Destination cannot be null");
 		Objects.requireNonNull(departureTime, "Departure Time cannot be null");
 		Objects.requireNonNull(arrivalTime, "Arrival Time cannot be null");
-		Objects.requireNonNull(stops, "Stops cannot be null");
 		Objects.requireNonNull(status, "Status cannot be null");
 
 
