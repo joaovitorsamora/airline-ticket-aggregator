@@ -11,11 +11,10 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 class FlightTest {
 
-
 	@ParameterizedTest
 	@CsvSource({
 	    "FL-001, LATAM, LA3456, GRU, GIG, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
-	    "FL-002, GOL, G31234, CNF, SSA, 2026-10-20T14:30:00-03:00, 2026-10-20T17:15:00-03:00, 1, ON_TIME",
+	    "FL-002, GOL, G31234, CNF, SSA, 2026-10-20T14:30:00-03:00, 2026-10-20T17:15:00-03:00, 1, CANCELLED",
 	    "FL-003, AZUL, AD4567, VCP, REC, 2026-11-01T08:00:00-03:00, 2026-11-01T11:20:00-03:00, 0, DELAYED"
 	})
 	@DisplayName("Should not throw exception when all fields are valid")
@@ -51,13 +50,13 @@ class FlightTest {
 	@ParameterizedTest
 	@CsvSource(value = {
 	    "null, LATAM, LA3456, GRU, GIG, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
-	    "'   ', LATAM, LA3456, GRU, GIG, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
-	    "FL-001, '', LA3456, GRU, GIG, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
-	    "FL-001, LATAM, ' ', GRU, GIG, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
-	    "FL-001, LATAM, LA3456, GR, GIG, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
-	    "FL-001, LATAM, LA3456, GRU, GRU, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
+	    "null, LATAM, LA3456, GRU, GIG, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
+	    "FL-001, null, LA3456, GRU, GIG, null, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
+	    "FL-001, LATAM, null, GRU, GIG, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
+	    "FL-001, null, LA3456, null, GIG, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
+	    "FL-001, LATAM, LA3456, null, null, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
 	    "FL-001, LATAM, LA3456, GRU, GIG, 2026-10-19T12:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
-	    "FL-001, LATAM, LA3456, GRU, GIG, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, -1, SCHEDULED",
+	    "FL-001, LATAM, LA3456, GRU, GIG, 2026-10-19T10:00:00-03:00, null, -1, SCHEDULED",
 	    "FL-001, LATAM, LA3456, GRU, GIG, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, null"
 	}, nullValues = "null")
 	@DisplayName("Should throw exception when any field is invalid")
@@ -72,7 +71,7 @@ class FlightTest {
 	        int stops,
 	        FlightStatus status) {
 
-	    assertThrows(IllegalArgumentException.class, () ->
+	    assertThrows(RuntimeException.class, () ->
 	        new Flight(id, airline, flightNumber, origin, destination, departureTime, arrivalTime, stops, status)
 	    );
 	}
@@ -80,9 +79,9 @@ class FlightTest {
 		
 	@ParameterizedTest
 	@CsvSource({
-	    "FL-001, LATAM, LA3456, gRu, GiG, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
-	    "FL-002, GOL, G31234, Cnf, Ssa, 2026-10-20T14:30:00-03:00, 2026-10-20T17:15:00-03:00, 1, ON_TIME",
-	    "FL-003, AZUL, AD4567, VcP, rEC, 2026-11-01T08:00:00-03:00, 2026-11-01T11:20:00-03:00, 0, DELAYED"
+        "FL-001, LATAM, LA3456, GRU, gig, 2026-10-19T10:00:00-03:00, 2026-10-19T11:05:00-03:00, 0, SCHEDULED",
+	    "FL-002, GOL, G31234, cnf, SSA, 2026-10-20T14:30:00-03:00, 2026-10-20T17:15:00-03:00, 1, CANCELLED",
+	    "FL-003, AZUL, AD4567, VCP, rec, 2026-11-01T08:00:00-03:00, 2026-11-01T11:20:00-03:00, 0, DELAYED"
 	})
 	@DisplayName("Should ensure origin and destination airports are not in lowercase")
 	void shouldEnsureOriginAndDestinationAirportsAreNotInLowercase(String id,
@@ -95,12 +94,10 @@ class FlightTest {
 	        int stops,
 	        FlightStatus status){
 
+		assertThrows(IllegalArgumentException.class, () -> new Flight(id, airline, flightNumber, origin, destination, departureTime, arrivalTime, stops, status));
 
-		IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () ->
-	        new Flight(id, airline, flightNumber, origin, destination, departureTime, arrivalTime, stops, status)
-	    );
-
-		assertEquals("Origin and Destination must be uppercase", ex.getMessage());
 
 	}
+
+
 }

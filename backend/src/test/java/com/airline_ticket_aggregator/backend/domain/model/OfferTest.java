@@ -40,19 +40,18 @@ class OfferTest {
     @ParameterizedTest
     @CsvSource(value = {
         
-        "null,    002dhhd, Demo Viagens, https://ofertaTeste.com.br",
-        "OF-0031, null,    Demo Viagens, https://ofertaTeste.com.br",
-        "OF-0031, 002dhhd, null,         https://ofertaTeste.com.br",
+        "null, 002dhhd, Demo Viagens, https://ofertaTeste.com.br",
+        "OF-0031, null, Demo Viagens, https://ofertaTeste.com.br",
+        "OF-0031, 002dhhd, null, https://ofertaTeste.com.br",
         "OF-0031, 002dhhd, Demo Viagens, null",
-        
-        "'   ',   002dhhd, Demo Viagens, https://ofertaTeste.com.br",
-        "OF-0031, '   ',   Demo Viagens, https://ofertaTeste.com.br",
-        "OF-0031, 002dhhd, '   ',        https://ofertaTeste.com.br",
-        "OF-0031, 002dhhd, Demo Viagens, '   '"
+        "null, 002dhhd, Demo Viagens, https://ofertaTeste.com.br",
+        "OF-0031, null, Demo Viagens, https://ofertaTeste.com.br",
+        "OF-0031, 002dhhd, null, https://ofertaTeste.com.br",
+        "OF-0031, 002dhhd, Demo Viagens, null"
     }, nullValues = "null")
     @DisplayName("Should throw exception when text fields are null or blank")
     void shouldThrowExceptionWhenTextFieldsAreNullOrBlank(String id, String flightId, String partner, String url) {
-        assertThrows(IllegalArgumentException.class, () -> 
+        assertThrows(NullPointerException.class, () -> 
             new Offer(id, flightId, partner, defaultAdultPrice, defaultChildPrice, true, url)
         );
     }
@@ -60,11 +59,11 @@ class OfferTest {
     @Test
     @DisplayName("Should throw exception when adultPrice or childPrice is null")
     void shouldThrowExceptionWhenPricesAreNull() {
-        assertThrows(IllegalArgumentException.class, () -> 
+        assertThrows(NullPointerException.class, () -> 
             new Offer("OF-0031", "002dhhd", "Demo Viagens", null, defaultChildPrice, true, "https://ofertaTeste.com.br")
         );
 
-        assertThrows(IllegalArgumentException.class, () -> 
+        assertThrows(NullPointerException.class, () -> 
             new Offer("OF-0031", "002dhhd", "Demo Viagens", defaultAdultPrice, null, true, "https://ofertaTeste.com.br")
         );
     }

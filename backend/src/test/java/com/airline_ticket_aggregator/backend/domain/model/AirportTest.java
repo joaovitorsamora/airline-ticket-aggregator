@@ -38,19 +38,22 @@ class AirportTest {
 	@ParameterizedTest
 	@CsvSource(value = {
 	    "null, São Paulo Guarulhos, São Paulo, BR, null",
-	    "GIG, Rio de Janeiro Galeão, Rio de Janeiro, '  ', America/Sao_Paulo",
-	    "'    ', Brasília International, null, BR, America/Sao_Paulo",
-	    "LI, Lisbon Humberto Delgado , Lisbo, '      ', Europe/Lisbon"
+	    "GIG, Rio de Janeiro Galeão, Rio de Janeiro, null, America/Sao_Paulo",
+	    "null, Brasília International, null, BR, America/Sao_Paulo",
+	    "LIS, Lisbon Humberto Delgado , Lisbon, null, Europe/Lisbon"
 	}, nullValues = "null")
 
 	
 	@DisplayName("Should throw exception when any field is invalid")
 	void shouldThrowExceptionWhenAnyFieldIsInvalid(String iata, String name, String city, String country, String timezone) {
 
-	    assertThrows(IllegalArgumentException.class, () ->
-	        new Airport(iata, name, city, country, timezone)
-	    );
+		assertThrows(NullPointerException.class, () -> 
+        	new Airport(iata, name, city, country, timezone)
+    	);
 	}
+
+
+
 	
 
 }

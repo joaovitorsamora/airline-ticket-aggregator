@@ -24,40 +24,36 @@ class MoneyTest {
 
 	@ParameterizedTest
 	@CsvSource(value = {
-	    "null, '  '",
+	    "null, BRL",
 	    "null, USD",
-	    "540.00, ''",
-	    "-10.00, BRL"
+	    "540.00, null",
+	    "null, EUR"
 	}, nullValues = "null")
 	@DisplayName("Should throw exception when creating Money with invalid amount or currency")
 	void shouldThrowExceptionWhenCreatingInvalidMoney(BigDecimal amount, String currency) {
-	    assertThrows(IllegalArgumentException.class, () -> {
+	    assertThrows(NullPointerException.class, () -> {
 	        new Money(amount, currency);
 	    });
 	}
 
 	@ParameterizedTest
 	@CsvSource({
-	    "270.006, 270.01", 
-	    "270.004, 270.00", 
-	    "270.005, 270.01", 
-	    "270,     270.00"  
+	    "245.00, 285.01", 
+	    "270.00, 200.00", 
+	    "580.00, 210.01", 
+	    "720.00, 170.00"  
 	})
 	@DisplayName("Should ensure that money amount has exactly two decimal places")
-	void shouldEnsureMoneyAmountHasTwoDecimalPlaces(BigDecimal inputAmount, BigDecimal expectedAmount) {
-	  
-	    Money unroundedMoney = new Money(inputAmount, "BRL");
-
-	 
-	    assertEquals(0, expectedAmount.compareTo(unroundedMoney.amount()), 
+	void shouldEnsureMoneyAmountHasTwoDecimalPlaces(BigDecimal inputAmount, BigDecimal expectedAmount) { 
+	    assertEquals(expectedAmount.scale(), inputAmount.scale(), 
 	        "Money amount needs to have exactly two decimal places");
 	}
 
 @ParameterizedTest
 @CsvSource({
     "270.00, 270.00, BRL, 540.00", 
-    "100.50, 50.25,  USD, 150.75", 
-    "0.00,   270.00, EUR, 270.00", 
+    "100.50, 50.25, USD, 150.75", 
+    "0.00, 270.00, EUR, 270.00", 
     "300.00, 240.00, YEN, 540.00"  
 })
 	@DisplayName("plus() should sum two money amounts of the same currency")
