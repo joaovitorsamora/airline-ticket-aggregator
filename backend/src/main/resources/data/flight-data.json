@@ -1,0 +1,2124 @@
+{
+  "airports": [
+    {
+      "code": "GRU",
+      "name": "São Paulo Guarulhos",
+      "city": "São Paulo",
+      "country": "BR",
+      "timeZone": "America/Sao_Paulo"
+    },
+    {
+      "code": "GIG",
+      "name": "Rio de Janeiro Galeão",
+      "city": "Rio de Janeiro",
+      "country": "BR",
+      "timeZone": "America/Sao_Paulo"
+    },
+    {
+      "code": "BSB",
+      "name": "Brasília International",
+      "city": "Brasília",
+      "country": "BR",
+      "timeZone": "America/Sao_Paulo"
+    },
+    {
+      "code": "LIS",
+      "name": "Lisbon Humberto Delgado",
+      "city": "Lisbon",
+      "country": "PT",
+      "timeZone": "Europe/Lisbon"
+    },
+    {
+      "code": "MAD",
+      "name": "Madrid Barajas",
+      "city": "Madrid",
+      "country": "ES",
+      "timeZone": "Europe/Madrid"
+    },
+    {
+      "code": "MIA",
+      "name": "Miami International",
+      "city": "Miami",
+      "country": "US",
+      "timeZone": "America/New_York"
+    },
+    {
+      "code": "CDG",
+      "name": "Paris Charles de Gaulle",
+      "city": "Paris",
+      "country": "FR",
+      "timeZone": "Europe/Paris"
+    },
+    {
+      "code": "REC",
+      "name": "Recife Guararapes",
+      "city": "Recife",
+      "country": "BR",
+      "timeZone": "America/Recife"
+    }
+  ],
+  "flights": [
+    {
+      "id": "FL-0001",
+      "airline": "Aurora Air",
+      "flightNumber": "AU301",
+      "origin": "GRU",
+      "destination": "LIS",
+      "departureTime": "2026-11-02T22:30:00-03:00",
+      "arrivalTime": "2026-11-03T11:45:00+00:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0002",
+      "airline": "Blue Horizon",
+      "flightNumber": "BH302",
+      "origin": "LIS",
+      "destination": "GRU",
+      "departureTime": "2026-11-04T07:45:00+00:00",
+      "arrivalTime": "2026-11-04T18:40:00-03:00",
+      "stops": 1,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0003",
+      "airline": "Cedar Wings",
+      "flightNumber": "CW303",
+      "origin": "GRU",
+      "destination": "MAD",
+      "departureTime": "2026-11-08T05:30:00-03:00",
+      "arrivalTime": "2026-11-09T01:20:00+01:00",
+      "stops": 2,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0004",
+      "airline": "Nimbus Atlantic",
+      "flightNumber": "NA304",
+      "origin": "MAD",
+      "destination": "GRU",
+      "departureTime": "2026-11-11T05:30:00+01:00",
+      "arrivalTime": "2026-11-11T12:45:00-03:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0005",
+      "airline": "Aurora Air",
+      "flightNumber": "AU305",
+      "origin": "GIG",
+      "destination": "MIA",
+      "departureTime": "2026-11-15T12:00:00-03:00",
+      "arrivalTime": "2026-11-15T21:20:00-05:00",
+      "stops": 1,
+      "status": "CANCELLED"
+    },
+    {
+      "id": "FL-0006",
+      "airline": "Blue Horizon",
+      "flightNumber": "BH306",
+      "origin": "MIA",
+      "destination": "GIG",
+      "departureTime": "2026-11-18T22:30:00-05:00",
+      "arrivalTime": "2026-11-19T14:45:00-03:00",
+      "stops": 2,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0007",
+      "airline": "Cedar Wings",
+      "flightNumber": "CW307",
+      "origin": "BSB",
+      "destination": "REC",
+      "departureTime": "2026-11-20T07:45:00-03:00",
+      "arrivalTime": "2026-11-20T10:45:00-03:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0008",
+      "airline": "Nimbus Atlantic",
+      "flightNumber": "NA308",
+      "origin": "REC",
+      "destination": "BSB",
+      "departureTime": "2026-11-23T12:00:00-03:00",
+      "arrivalTime": "2026-11-23T17:30:00-03:00",
+      "stops": 1,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0009",
+      "airline": "Aurora Air",
+      "flightNumber": "AU309",
+      "origin": "GRU",
+      "destination": "CDG",
+      "departureTime": "2026-11-28T09:15:00-03:00",
+      "arrivalTime": "2026-11-29T06:30:00+01:00",
+      "stops": 2,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0010",
+      "airline": "Blue Horizon",
+      "flightNumber": "BH310",
+      "origin": "CDG",
+      "destination": "GRU",
+      "departureTime": "2026-11-30T22:30:00+01:00",
+      "arrivalTime": "2026-12-01T06:50:00-03:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0011",
+      "airline": "Cedar Wings",
+      "flightNumber": "CW311",
+      "origin": "GIG",
+      "destination": "LIS",
+      "departureTime": "2026-12-02T22:30:00-03:00",
+      "arrivalTime": "2026-12-03T13:55:00+00:00",
+      "stops": 1,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0012",
+      "airline": "Nimbus Atlantic",
+      "flightNumber": "NA312",
+      "origin": "LIS",
+      "destination": "GIG",
+      "departureTime": "2026-12-05T12:00:00+00:00",
+      "arrivalTime": "2026-12-06T01:05:00-03:00",
+      "stops": 2,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0013",
+      "airline": "Aurora Air",
+      "flightNumber": "AU313",
+      "origin": "GRU",
+      "destination": "MIA",
+      "departureTime": "2026-12-09T09:15:00-03:00",
+      "arrivalTime": "2026-12-09T16:00:00-05:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0014",
+      "airline": "Blue Horizon",
+      "flightNumber": "BH314",
+      "origin": "MIA",
+      "destination": "GRU",
+      "departureTime": "2026-12-12T05:30:00-05:00",
+      "arrivalTime": "2026-12-12T19:30:00-03:00",
+      "stops": 1,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0015",
+      "airline": "Cedar Wings",
+      "flightNumber": "CW315",
+      "origin": "BSB",
+      "destination": "LIS",
+      "departureTime": "2026-12-14T09:15:00-03:00",
+      "arrivalTime": "2026-12-15T02:40:00+00:00",
+      "stops": 2,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0016",
+      "airline": "Nimbus Atlantic",
+      "flightNumber": "NA316",
+      "origin": "LIS",
+      "destination": "BSB",
+      "departureTime": "2026-12-16T16:30:00+00:00",
+      "arrivalTime": "2026-12-16T23:25:00-03:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0017",
+      "airline": "Aurora Air",
+      "flightNumber": "AU317",
+      "origin": "GRU",
+      "destination": "LIS",
+      "departureTime": "2026-12-22T09:15:00-03:00",
+      "arrivalTime": "2026-12-23T01:00:00+00:00",
+      "stops": 1,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0018",
+      "airline": "Blue Horizon",
+      "flightNumber": "BH318",
+      "origin": "LIS",
+      "destination": "GRU",
+      "departureTime": "2026-12-24T09:15:00+00:00",
+      "arrivalTime": "2026-12-24T22:55:00-03:00",
+      "stops": 2,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0019",
+      "airline": "Cedar Wings",
+      "flightNumber": "CW319",
+      "origin": "GRU",
+      "destination": "MAD",
+      "departureTime": "2026-12-28T09:15:00-03:00",
+      "arrivalTime": "2026-12-28T23:50:00+01:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0020",
+      "airline": "Nimbus Atlantic",
+      "flightNumber": "NA320",
+      "origin": "MAD",
+      "destination": "GRU",
+      "departureTime": "2026-12-31T09:15:00+01:00",
+      "arrivalTime": "2026-12-31T19:25:00-03:00",
+      "stops": 1,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0021",
+      "airline": "Aurora Air",
+      "flightNumber": "AU321",
+      "origin": "GIG",
+      "destination": "MIA",
+      "departureTime": "2027-01-03T12:00:00-03:00",
+      "arrivalTime": "2027-01-04T00:20:00-05:00",
+      "stops": 2,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0022",
+      "airline": "Blue Horizon",
+      "flightNumber": "BH322",
+      "origin": "MIA",
+      "destination": "GIG",
+      "departureTime": "2027-01-05T16:30:00-05:00",
+      "arrivalTime": "2027-01-06T03:40:00-03:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0023",
+      "airline": "Cedar Wings",
+      "flightNumber": "CW323",
+      "origin": "BSB",
+      "destination": "REC",
+      "departureTime": "2027-01-09T19:10:00-03:00",
+      "arrivalTime": "2027-01-10T00:40:00-03:00",
+      "stops": 1,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0024",
+      "airline": "Nimbus Atlantic",
+      "flightNumber": "NA324",
+      "origin": "REC",
+      "destination": "BSB",
+      "departureTime": "2027-01-12T09:15:00-03:00",
+      "arrivalTime": "2027-01-12T17:50:00-03:00",
+      "stops": 2,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0025",
+      "airline": "Aurora Air",
+      "flightNumber": "AU325",
+      "origin": "GRU",
+      "destination": "CDG",
+      "departureTime": "2027-01-14T19:10:00-03:00",
+      "arrivalTime": "2027-01-15T10:50:00+01:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0026",
+      "airline": "Blue Horizon",
+      "flightNumber": "BH326",
+      "origin": "CDG",
+      "destination": "GRU",
+      "departureTime": "2027-01-17T16:30:00+01:00",
+      "arrivalTime": "2027-01-18T03:20:00-03:00",
+      "stops": 1,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0027",
+      "airline": "Cedar Wings",
+      "flightNumber": "CW327",
+      "origin": "GIG",
+      "destination": "LIS",
+      "departureTime": "2027-01-19T12:00:00-03:00",
+      "arrivalTime": "2027-01-20T06:35:00+00:00",
+      "stops": 2,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0028",
+      "airline": "Nimbus Atlantic",
+      "flightNumber": "NA328",
+      "origin": "LIS",
+      "destination": "GIG",
+      "departureTime": "2027-01-21T22:30:00+00:00",
+      "arrivalTime": "2027-01-22T06:10:00-03:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0029",
+      "airline": "Aurora Air",
+      "flightNumber": "AU329",
+      "origin": "GRU",
+      "destination": "MIA",
+      "departureTime": "2027-01-26T16:30:00-03:00",
+      "arrivalTime": "2027-01-27T02:15:00-05:00",
+      "stops": 1,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0030",
+      "airline": "Blue Horizon",
+      "flightNumber": "BH330",
+      "origin": "MIA",
+      "destination": "GRU",
+      "departureTime": "2027-01-28T05:30:00-05:00",
+      "arrivalTime": "2027-01-28T22:20:00-03:00",
+      "stops": 2,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0031",
+      "airline": "Cedar Wings",
+      "flightNumber": "CW331",
+      "origin": "BSB",
+      "destination": "LIS",
+      "departureTime": "2027-02-02T07:45:00-03:00",
+      "arrivalTime": "2027-02-02T19:30:00+00:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0032",
+      "airline": "Nimbus Atlantic",
+      "flightNumber": "NA332",
+      "origin": "LIS",
+      "destination": "BSB",
+      "departureTime": "2027-02-04T12:00:00+00:00",
+      "arrivalTime": "2027-02-04T21:05:00-03:00",
+      "stops": 1,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0033",
+      "airline": "Aurora Air",
+      "flightNumber": "AU333",
+      "origin": "GRU",
+      "destination": "LIS",
+      "departureTime": "2027-02-08T07:45:00-03:00",
+      "arrivalTime": "2027-02-09T02:40:00+00:00",
+      "stops": 2,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0034",
+      "airline": "Blue Horizon",
+      "flightNumber": "BH334",
+      "origin": "LIS",
+      "destination": "GRU",
+      "departureTime": "2027-02-10T16:30:00+00:00",
+      "arrivalTime": "2027-02-11T00:40:00-03:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0035",
+      "airline": "Cedar Wings",
+      "flightNumber": "CW335",
+      "origin": "GRU",
+      "destination": "MAD",
+      "departureTime": "2027-02-13T12:00:00-03:00",
+      "arrivalTime": "2027-02-14T05:10:00+01:00",
+      "stops": 1,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0036",
+      "airline": "Nimbus Atlantic",
+      "flightNumber": "NA336",
+      "origin": "MAD",
+      "destination": "GRU",
+      "departureTime": "2027-02-15T22:30:00+01:00",
+      "arrivalTime": "2027-02-16T11:40:00-03:00",
+      "stops": 2,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0037",
+      "airline": "Aurora Air",
+      "flightNumber": "AU337",
+      "origin": "GIG",
+      "destination": "MIA",
+      "departureTime": "2027-02-18T22:30:00-03:00",
+      "arrivalTime": "2027-02-19T05:20:00-05:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0038",
+      "airline": "Blue Horizon",
+      "flightNumber": "BH338",
+      "origin": "MIA",
+      "destination": "GIG",
+      "departureTime": "2027-02-21T09:15:00-05:00",
+      "arrivalTime": "2027-02-21T22:45:00-03:00",
+      "stops": 1,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0039",
+      "airline": "Cedar Wings",
+      "flightNumber": "CW339",
+      "origin": "BSB",
+      "destination": "REC",
+      "departureTime": "2027-02-25T19:10:00-03:00",
+      "arrivalTime": "2027-02-26T03:20:00-03:00",
+      "stops": 2,
+      "status": "SCHEDULED"
+    },
+    {
+      "id": "FL-0040",
+      "airline": "Nimbus Atlantic",
+      "flightNumber": "NA340",
+      "origin": "REC",
+      "destination": "BSB",
+      "departureTime": "2027-02-28T19:10:00-03:00",
+      "arrivalTime": "2027-02-28T21:45:00-03:00",
+      "stops": 0,
+      "status": "SCHEDULED"
+    }
+  ],
+  "offers": [
+    {
+      "id": "OF-0001",
+      "flightId": "FL-0001",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "2400.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1500.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "6300.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0002",
+      "flightId": "FL-0001",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "2400.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1500.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "6300.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0003",
+      "flightId": "FL-0001",
+      "partner": "Nuvem Tours",
+      "available": true,
+      "adultPrice": {
+        "amount": "4590.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3440.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "12620.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0004",
+      "flightId": "FL-0002",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "2500.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1250.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "6250.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0005",
+      "flightId": "FL-0002",
+      "partner": "Ponte Travel",
+      "available": false,
+      "adultPrice": {
+        "amount": "2890.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2600.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "8380.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0006",
+      "flightId": "FL-0002",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "3420.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3070.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "9910.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0007",
+      "flightId": "FL-0003",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "3780.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3400.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "10960.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0008",
+      "flightId": "FL-0003",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "5070.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2530.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "12670.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0009",
+      "flightId": "FL-0004",
+      "partner": "Nuvem Tours",
+      "available": true,
+      "adultPrice": {
+        "amount": "2470.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1480.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "6420.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0010",
+      "flightId": "FL-0004",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "2960.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1480.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "7400.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0011",
+      "flightId": "FL-0004",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "4450.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "4000.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "12900.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0012",
+      "flightId": "FL-0005",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "3890.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3890.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "11670.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0013",
+      "flightId": "FL-0005",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "4430.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2650.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "11510.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0014",
+      "flightId": "FL-0005",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "2000.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1800.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "5800.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0015",
+      "flightId": "FL-0006",
+      "partner": "Vento Sul Travel",
+      "available": false,
+      "adultPrice": {
+        "amount": "4030.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "4030.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "12090.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0016",
+      "flightId": "FL-0006",
+      "partner": "Nuvem Tours",
+      "available": true,
+      "adultPrice": {
+        "amount": "3660.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3290.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "10610.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0017",
+      "flightId": "FL-0008",
+      "partner": "Nuvem Tours",
+      "available": true,
+      "adultPrice": {
+        "amount": "660.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "590.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "1910.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0018",
+      "flightId": "FL-0008",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "560.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "420.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "1540.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0019",
+      "flightId": "FL-0009",
+      "partner": "Nuvem Tours",
+      "available": false,
+      "adultPrice": {
+        "amount": "3400.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2550.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "9350.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0020",
+      "flightId": "FL-0009",
+      "partner": "Vento Sul Travel",
+      "available": false,
+      "adultPrice": {
+        "amount": "3400.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3060.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "9860.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0021",
+      "flightId": "FL-0009",
+      "partner": "Rota Clara",
+      "available": false,
+      "adultPrice": {
+        "amount": "3140.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2820.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "9100.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0022",
+      "flightId": "FL-0010",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "3340.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3000.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "9680.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0023",
+      "flightId": "FL-0010",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "4470.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2230.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "11170.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0024",
+      "flightId": "FL-0011",
+      "partner": "Nuvem Tours",
+      "available": true,
+      "adultPrice": {
+        "amount": "2380.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2380.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "7140.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0025",
+      "flightId": "FL-0011",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "3210.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3210.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "9630.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0026",
+      "flightId": "FL-0012",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "3960.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2970.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "10890.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0027",
+      "flightId": "FL-0012",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "3330.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1990.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "8650.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0028",
+      "flightId": "FL-0013",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "3600.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3600.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "10800.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0029",
+      "flightId": "FL-0013",
+      "partner": "Nuvem Tours",
+      "available": true,
+      "adultPrice": {
+        "amount": "4410.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3960.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "12780.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0030",
+      "flightId": "FL-0014",
+      "partner": "Rota Clara",
+      "available": false,
+      "adultPrice": {
+        "amount": "4700.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2350.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "11750.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0031",
+      "flightId": "FL-0014",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "2500.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1500.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "6500.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0032",
+      "flightId": "FL-0015",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "4830.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "4830.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "14490.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0033",
+      "flightId": "FL-0015",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "4610.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "4140.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "13360.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0034",
+      "flightId": "FL-0016",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "3560.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3560.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "10680.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0035",
+      "flightId": "FL-0016",
+      "partner": "Nuvem Tours",
+      "available": true,
+      "adultPrice": {
+        "amount": "3460.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2070.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "8990.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0036",
+      "flightId": "FL-0017",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "2400.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1500.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "6300.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0037",
+      "flightId": "FL-0017",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "2410.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1800.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "6620.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0038",
+      "flightId": "FL-0017",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "4820.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3610.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "13250.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0039",
+      "flightId": "FL-0019",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "4520.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2260.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "11300.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0040",
+      "flightId": "FL-0019",
+      "partner": "Nuvem Tours",
+      "available": true,
+      "adultPrice": {
+        "amount": "4400.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2640.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "11440.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0041",
+      "flightId": "FL-0020",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "5350.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2670.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "13370.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0042",
+      "flightId": "FL-0020",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "2390.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1790.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "6570.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0043",
+      "flightId": "FL-0021",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "3120.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2340.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "8580.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0044",
+      "flightId": "FL-0021",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "2790.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2510.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "8090.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0045",
+      "flightId": "FL-0022",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "2560.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1280.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "6400.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0046",
+      "flightId": "FL-0022",
+      "partner": "Nuvem Tours",
+      "available": false,
+      "adultPrice": {
+        "amount": "2120.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2120.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "6360.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0047",
+      "flightId": "FL-0022",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "2100.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1050.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "5250.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0048",
+      "flightId": "FL-0023",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "750.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "750.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "2250.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0049",
+      "flightId": "FL-0023",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "720.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "430.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "1870.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0050",
+      "flightId": "FL-0024",
+      "partner": "Nuvem Tours",
+      "available": true,
+      "adultPrice": {
+        "amount": "830.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "490.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "2150.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0051",
+      "flightId": "FL-0024",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "590.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "290.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "1470.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0052",
+      "flightId": "FL-0024",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "840.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "630.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "2310.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0053",
+      "flightId": "FL-0025",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "5470.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "4100.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "15040.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0054",
+      "flightId": "FL-0025",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "3960.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3560.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "11480.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0055",
+      "flightId": "FL-0026",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "3840.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2880.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "10560.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0056",
+      "flightId": "FL-0026",
+      "partner": "Nuvem Tours",
+      "available": true,
+      "adultPrice": {
+        "amount": "5400.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "4860.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "15660.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0057",
+      "flightId": "FL-0027",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "4950.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3710.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "13610.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0058",
+      "flightId": "FL-0027",
+      "partner": "Demo Viagens",
+      "available": false,
+      "adultPrice": {
+        "amount": "4690.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "4690.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "14070.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0059",
+      "flightId": "FL-0028",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "4350.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2170.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "10870.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0060",
+      "flightId": "FL-0028",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "2470.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1230.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "6170.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0061",
+      "flightId": "FL-0028",
+      "partner": "Nuvem Tours",
+      "available": true,
+      "adultPrice": {
+        "amount": "2750.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1650.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "7150.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0062",
+      "flightId": "FL-0029",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "3240.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2430.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "8910.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0063",
+      "flightId": "FL-0029",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "4660.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3490.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "12810.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0064",
+      "flightId": "FL-0030",
+      "partner": "Demo Viagens",
+      "available": false,
+      "adultPrice": {
+        "amount": "2570.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2570.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "7710.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0065",
+      "flightId": "FL-0030",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "4380.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2620.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "11380.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0066",
+      "flightId": "FL-0031",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "3360.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1680.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "8400.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0067",
+      "flightId": "FL-0031",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "2940.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2200.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "8080.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0068",
+      "flightId": "FL-0031",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "5200.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "4680.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "15080.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0069",
+      "flightId": "FL-0032",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "2710.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1620.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "7040.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0070",
+      "flightId": "FL-0032",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "4830.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3620.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "13280.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0071",
+      "flightId": "FL-0033",
+      "partner": "Vento Sul Travel",
+      "available": false,
+      "adultPrice": {
+        "amount": "2890.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1730.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "7510.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0072",
+      "flightId": "FL-0033",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "4920.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "4920.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "14760.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0073",
+      "flightId": "FL-0033",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "4400.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3960.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "12760.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0074",
+      "flightId": "FL-0034",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "2730.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2040.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "7500.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0075",
+      "flightId": "FL-0034",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "2300.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2300.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "6900.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0076",
+      "flightId": "FL-0034",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "4060.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2430.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "10550.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0077",
+      "flightId": "FL-0035",
+      "partner": "Vento Sul Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "4240.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "4240.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "12720.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0078",
+      "flightId": "FL-0035",
+      "partner": "Nuvem Tours",
+      "available": true,
+      "adultPrice": {
+        "amount": "5080.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3810.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "13970.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0079",
+      "flightId": "FL-0035",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "4460.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3340.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "12260.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0080",
+      "flightId": "FL-0036",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "3150.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1570.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "7870.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0081",
+      "flightId": "FL-0036",
+      "partner": "Ponte Travel",
+      "available": false,
+      "adultPrice": {
+        "amount": "2770.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2490.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "8030.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0082",
+      "flightId": "FL-0037",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "2010.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1200.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "5220.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0083",
+      "flightId": "FL-0037",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "2030.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "1210.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "5270.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0084",
+      "flightId": "FL-0037",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "3010.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2250.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "8270.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0085",
+      "flightId": "FL-0038",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "3130.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "2340.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "8600.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0086",
+      "flightId": "FL-0038",
+      "partner": "Nuvem Tours",
+      "available": true,
+      "adultPrice": {
+        "amount": "4220.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "3790.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "12230.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0087",
+      "flightId": "FL-0039",
+      "partner": "Ponte Travel",
+      "available": true,
+      "adultPrice": {
+        "amount": "550.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "410.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "1510.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0088",
+      "flightId": "FL-0039",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "630.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "630.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "1890.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0089",
+      "flightId": "FL-0040",
+      "partner": "Demo Viagens",
+      "available": true,
+      "adultPrice": {
+        "amount": "390.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "290.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "1070.00",
+        "currency": "BRL"
+      }
+    },
+    {
+      "id": "OF-0090",
+      "flightId": "FL-0040",
+      "partner": "Rota Clara",
+      "available": true,
+      "adultPrice": {
+        "amount": "860.00",
+        "currency": "BRL"
+      },
+      "childPrice": {
+        "amount": "860.00",
+        "currency": "BRL"
+      },
+      "totalPrice": {
+        "amount": "2580.00",
+        "currency": "BRL"
+      }
+    }
+  ]
+}
